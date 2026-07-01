@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Self-Check Kiosk · DLSU-D CICS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="kiosk">
+  <span class="kiosk__screw tl"></span>
+  <span class="kiosk__screw tr"></span>
+  <span class="kiosk__screw bl"></span>
+  <span class="kiosk__screw br"></span>
+
+  <div class="kiosk__topbar">
+    <div class="kiosk__brand"><span class="dot"></span> DLSU-D · CICS Health Self-Check Kiosk</div>
+    <div class="camera-dot"></div>
+    <div class="kiosk__status">
+      <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle dark mode">
+        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+      </button>
+      <span id="clock">00:00</span>
+      <div class="signal-bars"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
+  <div class="kiosk__screen">
+
+    <header class="screen__header">
+      <div class="pulse-wrap">
+        <div class="pulse-track" id="pulseTrack">
+          <svg class="pulse-line" width="600" height="46" viewBox="0 0 600 46" preserveAspectRatio="none">
+            <path d="M0,23 L60,23 L75,23 L85,4 L95,42 L105,14 L115,23 L180,23 L195,23 L205,4 L215,42 L225,14 L235,23 L300,23 L315,23 L325,4 L335,42 L345,14 L355,23 L420,23 L435,23 L445,4 L455,42 L465,14 L475,23 L540,23 L555,23 L565,4 L575,42 L585,14 L595,23 L600,23"/>
+          </svg>
+          <svg class="pulse-line" width="600" height="46" viewBox="0 0 600 46" preserveAspectRatio="none">
+            <path d="M0,23 L60,23 L75,23 L85,4 L95,42 L105,14 L115,23 L180,23 L195,23 L205,4 L215,42 L225,14 L235,23 L300,23 L315,23 L325,4 L335,42 L345,14 L355,23 L420,23 L435,23 L445,4 L455,42 L465,14 L475,23 L540,23 L555,23 L565,4 L575,42 L585,14 L595,23 L600,23"/>
+          </svg>
+        </div>
+      </div>
+      <div class="eyebrow">Walk-in wellness terminal</div>
+      <h1 class="title">Check your BMI in under a minute</h1>
+      <p class="subtitle">Enter your details for a private, instant reading and a recommendation tailored to your result. Your submission is logged for the campus nurse to follow up if needed.</p>
+    </header>
+
+    <main class="screen__main">
+
+      <!-- FORM PANEL -->
+      <section class="panel panel--form" aria-labelledby="formHeading">
+        <h2 class="panel-heading" id="formHeading"><span class="num">01</span> Your Information</h2>
+        <p class="panel-sub">All fields are required before your reading can be generated.</p>
+
+        <form id="bmiForm" novalidate>
+          <div class="field" id="field-name">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="e.g. Lance Camba" required>
+            <span class="field-error">Please enter your full name.</span>
+          </div>
+
+          <div class="row2">
+            <div class="field" id="field-age">
+              <label for="age">Age</label>
+              <input type="number" id="age" min="1" max="120" placeholder="20" required>
+              <span class="field-error">Enter an age between 1–120.</span>
+            </div>
+            <div class="field" id="field-sex">
+              <label>Sex</label>
+              <div class="sex-toggle">
+                <input type="radio" name="sex" id="sexF" value="Female">
+                <label for="sexF">Female</label>
+                <input type="radio" name="sex" id="sexM" value="Male">
+                <label for="sexM">Male</label>
+              </div>
+              <span class="field-error">Please select your sex.</span>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field" id="field-weight">
+              <div class="field-label-row">
+                <label for="weight" id="weightLabel">Weight (kg)</label>
+                <button type="button" class="unit-switch" id="weightUnitBtn" data-unit="kg">lb?</button>
+              </div>
+              <input type="number" id="weight" min="1" step="0.1" placeholder="58" required>
+              <span class="field-error">Enter a valid weight.</span>
+            </div>
+            <div class="field" id="field-height">
+              <div class="field-label-row">
+                <label for="height" id="heightLabel">Height (cm)</label>
+                <button type="button" class="unit-switch" id="heightUnitBtn" data-unit="cm">ft/in?</button>
+              </div>
+              <input type="number" id="height" min="1" step="0.1" placeholder="165" required>
+              <div class="ftin-row hidden" id="ftinRow">
+                <input type="number" id="heightFt" min="0" max="8" placeholder="5" aria-label="Feet">
+                <span class="ftin-sep">ft</span>
+                <input type="number" id="heightIn" min="0" max="11" step="0.1" placeholder="5" aria-label="Inches">
+                <span class="ftin-sep">in</span>
+              </div>
+              <span class="field-error">Enter a valid height.</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg>
+            Check My Vitals
+          </button>
+          <p class="privacy-note">Results are recorded to a secure sheet for clinic monitoring only.</p>
+        </form>
+      </section>
+
+      <!-- RESULT PANEL -->
+      <section class="panel panel--result" aria-live="polite">
+        <h2 class="panel-heading"><span class="num">02</span> Your Reading</h2>
+
+        <div class="result-empty" id="resultEmpty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c-4.97-3.5-9-7.03-9-11.2C3 6.9 5.4 4.5 8.4 4.5c1.7 0 3.3.8 3.6 2.2.3-1.4 1.9-2.2 3.6-2.2 3 0 5.4 2.4 5.4 5.3 0 4.17-4.03 7.7-9 11.2Z"/></svg>
+          <p>Fill out the form and submit to see your BMI, category, and personal recommendation appear here.</p>
+        </div>
+
+        <div class="result-body" id="resultBody">
+          <div class="result-top">
+            <div>
+              <div class="result-name" id="resultName">—</div>
+              <div class="readout">
+                <span class="value" id="resultValue">0.0</span>
+                <span class="unit">kg/m²</span>
+              </div>
+              <div class="readout-label">Body Mass Index</div>
+            </div>
+            <span class="result-badge" id="resultBadge">—</span>
+          </div>
+
+          <div class="gauge">
+            <div class="gauge-track">
+              <div class="gauge-marker" id="gaugeMarker"></div>
+            </div>
+            <div class="gauge-labels">
+              <span>15</span><span>18.5</span><span>25</span><span>30</span><span>35+</span>
+            </div>
+          </div>
+
+          <div class="recommendation">
+            <strong>Recommendation</strong>
+            <span id="resultMessage">—</span>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card">
+              <span class="stat-label">Ideal Weight Range</span>
+              <span class="stat-value" id="idealWeightValue">—</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Est. BMR / Maintenance</span>
+              <span class="stat-value" id="bmrValue">—</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-download" id="downloadBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+              Download Report
+            </button>
+            <button type="button" class="btn-download" id="printBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+              Print
+            </button>
+          </div>
+
+          <div class="qr-block">
+            <canvas id="qrCanvas" width="108" height="108"></canvas>
+            <div class="qr-copy">
+              <strong>Scan to send to your phone</strong>
+              <span>Your name, BMI, category and recommendation — no app needed.</span>
+            </div>
+          </div>
+
+          <div class="save-indicator">
+            <span class="led" id="saveLed"></span>
+            <span id="saveText">Awaiting submission…</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- HISTORY PANEL -->
+    <section class="panel panel--history">
+      <div class="history-head">
+        <h2 class="panel-heading" style="margin:0;"><span class="num">03</span> Session Log</h2>
+        <div class="history-head-right">
+          <span style="font-family:var(--font-mono); font-size:11px; color:var(--ink-soft);" id="historyCount">0 check-ins</span>
+          <button type="button" class="csv-btn" id="csvBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+      <ul id="historyList">
+        <li class="history-empty">No check-ins yet this session — your submissions will appear here.</li>
+      </ul>
+    </section>
+
+    <footer class="screen__footer">
+      <span id="sessionId">SESSION ID: —</span>
+      <span id="footerStatus">STATUS: READY</span>
+    </footer>
+
+  </div>
+</div>
+
+<!-- PRINT-ONLY REPORT (hidden on screen, shown only when printing) -->
+<div id="printArea" class="print-only">
+  <h1>DLSU-D Health Self-Check Report</h1>
+  <div class="print-row"><span>Name</span><strong id="pName">—</strong></div>
+  <div class="print-row"><span>Age / Sex</span><strong id="pAgeSex">—</strong></div>
+  <div class="print-row"><span>Weight / Height</span><strong id="pWH">—</strong></div>
+  <div class="print-row big"><span>BMI</span><strong id="pBmi">—</strong></div>
+  <div class="print-row"><span>Category</span><strong id="pCategory">—</strong></div>
+  <div class="print-row"><span>Ideal Weight Range</span><strong id="pIdeal">—</strong></div>
+  <div class="print-row"><span>Est. BMR / Maintenance</span><strong id="pBmr">—</strong></div>
+  <p id="pRecommendation">—</p>
+  <p class="print-footnote" id="pFootnote">—</p>
+</div>
+
+<script src="qrcode.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
